@@ -3,11 +3,12 @@ import { motion, useScroll, useTransform, animate, useInView } from 'framer-moti
 import { CheckCircle2, Download } from 'lucide-react';
 import profileImg from './WhatsApp Image 2026-06-22 at 3.12.50 PM.jpeg';
 
-export default function About() {
+export default function About({ theme = 'dark' }) {
   const containerRef = useRef(null);
   const countRef = useRef(null);
   const isInView = useInView(countRef, { once: true, margin: "-100px" });
   const [count, setCount] = useState(0);
+  const isLight = theme === 'light';
 
   useEffect(() => {
     if (isInView) {
@@ -39,28 +40,37 @@ export default function About() {
           className="space-y-8"
         >
           <div>
-            <h3 className="text-sm font-semibold tracking-wider text-blue-500 uppercase mb-2">ABOUT ME</h3>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Get to know <span className="text-purple-500">me</span>
+            <h3 className={`text-xs font-mono font-semibold tracking-widest uppercase mb-2 ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>// ABOUT ME</h3>
+            <h2 className={`text-4xl sm:text-5xl font-bold mb-6 font-outfit ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              Get to know <span className={isLight ? 'text-emerald-700' : 'text-emerald-400'}>me</span>
             </h2>
-            <div className="text-slate-400 text-base sm:text-lg leading-relaxed mb-6 space-y-4">
+            <div className={`text-base sm:text-lg leading-relaxed mb-6 space-y-4 font-sans ${isLight ? 'text-slate-700' : 'text-slate-400'}`}>
               <p>
-                I am <strong className="text-white">Mr. Moshood Abdubasit</strong>, a passionate Frontend Software Developer dedicated to building modern, interactive, and user-friendly web applications. I specialize in creating beautiful digital experiences using <strong className="text-white">React</strong>, <strong className="text-white">Tailwind CSS</strong>, and modern JavaScript technologies. I enjoy transforming ideas into responsive, high-performance websites with clean code, smooth animations, and excellent user experiences.
+                I'm <strong className={isLight ? 'text-slate-950' : 'text-white'}>Moshood Abdulbasit Olarewaju</strong>, a Full-Stack Developer and founder of <strong className={isLight ? 'text-slate-950' : 'text-white'}>Basmosh Tech</strong>. I build modern, responsive, and scalable web applications that solve real-world problems.
               </p>
               <p>
-                My journey as a developer is driven by curiosity and continuous learning. I believe technology has the power to solve real-world problems, and I strive to build applications that are not only visually appealing but also practical, scalable, and impactful.
+                My journey started with frontend development, working with <strong className={isLight ? 'text-slate-950' : 'text-white'}>React, JavaScript, HTML, CSS, and Tailwind CSS</strong>, and grew into full-stack engineering with <strong className={isLight ? 'text-slate-950' : 'text-white'}>Node.js, Express, MongoDB, REST APIs, and real-time technologies</strong>.
+              </p>
+              <p>
+                I enjoy turning ideas into complete digital products — from intuitive user interfaces to powerful backend systems. I'm also exploring <strong className={isLight ? 'text-slate-950' : 'text-white'}>AI integration, Progressive Web Apps, real-time applications, and scalable software architecture</strong>.
+              </p>
+              <p>
+                Some of my key projects include <strong className={isLight ? 'text-slate-950' : 'text-white'}>AetherChat</strong>, a real-time communication platform, and <strong className={isLight ? 'text-slate-950' : 'text-white'}>Bashcare Hub</strong>, a healthcare management platform.
+              </p>
+              <p>
+                I'm continuously learning, building, and improving — with the goal of creating software that is <strong className={isLight ? 'text-slate-950' : 'text-white'}>useful, reliable, secure, and enjoyable to use</strong>.
               </p>
             </div>
 
             {/* User's Motto */}
-            <div className="relative pl-6 py-4 mt-8 border-l-4 border-purple-500 bg-gradient-to-r from-purple-500/10 to-transparent rounded-r-lg">
-              <p className="text-lg sm:text-xl font-medium italic text-white/90 leading-relaxed">
+            <div className={`relative pl-6 py-4 mt-8 border-l-2 rounded-r-xl ${isLight ? 'border-emerald-600 bg-emerald-100/60' : 'border-emerald-400 bg-emerald-500/5'}`}>
+              <p className={`text-base sm:text-lg font-medium italic leading-relaxed font-mono ${isLight ? 'text-slate-800' : 'text-slate-200'}`}>
                 "Code with purpose. Design with creativity. Build for people. Never stop learning."
               </p>
             </div>
           </div>
 
-          <ul className="space-y-4">
+          <ul className="space-y-3 font-sans">
             {[
               "Clean, Modern & Responsive Design",
               "High Performance & SEO Friendly",
@@ -73,19 +83,21 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 * index }}
-                className="flex items-center gap-3 text-slate-300"
+                className={`flex items-center gap-3 ${isLight ? 'text-slate-700' : 'text-slate-300'}`}
               >
-                <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0" />
-                <span className="font-medium">{item}</span>
+                <CheckCircle2 className={`w-4 h-4 flex-shrink-0 ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`} />
+                <span className="font-medium text-sm sm:text-base">{item}</span>
               </motion.li>
             ))}
           </ul>
 
           <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             href="#"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white font-medium transition-all group"
+            className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl border font-mono text-sm font-semibold transition-all group shadow-sm ${
+              isLight ? 'border-emerald-600/30 bg-emerald-100 hover:bg-emerald-200 text-emerald-900' : 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.15)]'
+            }`}
           >
             Download CV
             <Download className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
@@ -94,13 +106,17 @@ export default function About() {
 
         <motion.div 
           style={{ y }}
-          className="relative hidden lg:block h-[500px] w-full rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-blue-900/20 to-purple-900/20"
+          className={`relative hidden lg:block h-[480px] w-full rounded-3xl overflow-hidden border ${
+            isLight ? 'border-emerald-500/20 bg-white/60 shadow-lg' : 'border-emerald-500/20 bg-gradient-to-br from-emerald-950/20 to-slate-900/40'
+          }`}
         >
           <div className="absolute inset-0 flex items-center justify-center">
-             <div className="w-64 h-80 rounded-2xl bg-slate-800/50 border border-white/10 overflow-hidden relative shadow-2xl">
-               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/90 z-10"></div>
+             <div className={`w-64 h-80 rounded-2xl border overflow-hidden relative shadow-2xl group ${
+               isLight ? 'bg-slate-100 border-emerald-500/30' : 'bg-slate-900 border-emerald-500/30'
+             }`}>
+               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/10 to-slate-950/70 z-10"></div>
                {/* Profile Image */}
-               <img src={profileImg} alt="Profile" className="w-full h-full object-cover" />
+               <img src={profileImg} alt="Profile" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
              </div>
              
              <motion.div 
@@ -108,16 +124,18 @@ export default function About() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5, duration: 0.5 }}
-                className="absolute bottom-16 left-12 bg-slate-900/80 backdrop-blur-md border border-white/10 p-4 rounded-2xl shadow-xl flex items-center gap-4 z-20"
+                className={`absolute bottom-12 left-12 backdrop-blur-md border p-4 rounded-2xl shadow-2xl flex items-center gap-4 z-20 ${
+                  isLight ? 'bg-white/95 border-emerald-500/30' : 'bg-[#080c0e]/90 border-emerald-500/30'
+                }`}
              >
-                <div ref={countRef} className="text-4xl font-bold text-white">{count}+</div>
-                <div className="text-xs text-slate-400 font-medium tracking-wide uppercase">Years<br/>Experience</div>
+                <div ref={countRef} className={`text-4xl font-bold font-mono ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>{count}+</div>
+                <div className={`text-xs font-mono font-medium tracking-wide uppercase ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>Years<br/>Experience</div>
              </motion.div>
           </div>
 
           {/* Decorative glowing blobs */}
-          <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-blue-500/30 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-32 h-32 bg-purple-500/30 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-emerald-500/15 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-32 h-32 bg-teal-500/15 rounded-full blur-3xl"></div>
         </motion.div>
       </div>
     </section>

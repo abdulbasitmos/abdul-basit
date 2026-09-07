@@ -40,65 +40,65 @@ const EXPERIENCE_DATA = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 px-6 bg-slate-950 relative overflow-hidden">
+    <section id="experience" className="py-24 px-6 bg-transparent relative overflow-hidden">
       <div className="max-w-4xl mx-auto relative z-10">
         
         {/* Section Header */}
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs font-semibold tracking-widest uppercase mb-4">
-            Professional Path
+          <div className="px-4 py-1 rounded-full border border-emerald-600/30 bg-emerald-100 text-emerald-800 font-mono text-xs font-semibold tracking-widest uppercase mb-4 shadow-sm">
+            // PROFESSIONAL PATH
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Work <span className="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">History</span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight font-outfit">
+            Work <span className="text-emerald-700">History</span>
           </h2>
-          <div className="w-12 h-[3px] bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full mt-4" />
+          <div className="w-12 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full mt-4" />
         </div>
 
         {/* Timeline Layout */}
-        <div className="relative border-l border-white/10 pl-6 sm:pl-8 ml-4 sm:ml-6 flex flex-col gap-12">
+        <div className="relative border-l-2 border-emerald-500/30 pl-6 sm:pl-8 ml-4 sm:ml-6 flex flex-col gap-12">
           {EXPERIENCE_DATA.map((job, idx) => (
-            <div key={idx} className="relative group text-left">
+            <div key={idx} className="relative group text-left p-6 sm:p-8 rounded-2xl bg-white border border-emerald-500/20 shadow-md hover:shadow-xl transition-all duration-300">
               
               {/* Orb indicator with icons */}
-              <div className="absolute -left-[45px] sm:-left-[53px] top-1 w-10 h-10 rounded-full bg-slate-900 border-2 border-purple-500/50 flex items-center justify-center text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300">
+              <div className="absolute -left-[45px] sm:-left-[53px] top-6 w-10 h-10 rounded-full bg-white border-2 border-emerald-500 flex items-center justify-center text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 shadow-md">
                 <Briefcase className="w-4 h-4" />
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-4">
                   {job.logo && (
-                    <img src={job.logo} alt={`${job.company} logo`} className="w-12 h-12 rounded-full object-cover border-2 border-purple-500/30 shadow-lg" />
+                    <img src={job.logo} alt={`${job.company} logo`} className="w-11 h-11 rounded-xl object-cover border border-emerald-500/30 shadow-sm" />
                   )}
                   <div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
+                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors font-outfit">
                       {job.role}
                     </h3>
-                    <span className="text-sm font-semibold text-slate-400">
+                    <span className="text-xs font-mono font-semibold text-slate-600">
                       {job.company}
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-purple-400 bg-purple-500/10 border border-purple-500/25 px-3 py-1.5 rounded-full w-fit">
+                <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3.5 py-1 rounded-full w-fit shadow-xs">
                   <Calendar className="w-3.5 h-3.5" />
                   {job.period}
                 </div>
               </div>
 
               {/* Responsibilities list */}
-              <ul className="list-disc list-outside pl-4 text-slate-400 space-y-2 mb-6 text-sm sm:text-base leading-relaxed">
+              <ul className="list-disc list-outside pl-4 text-slate-700 space-y-2 mb-6 text-sm leading-relaxed font-sans">
                 {job.responsibilities.map((resp, respIdx) => (
                   <li key={respIdx}>{resp}</li>
                 ))}
               </ul>
 
               {/* Skills applied */}
-              <div className="flex flex-wrap gap-2 pt-2">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
                 {job.skills.map((skill, skillIdx) => (
                   <span
                     key={skillIdx}
-                    className="flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg bg-white/5 border border-white/5 text-slate-300"
+                    className="flex items-center gap-1 px-3 py-1 text-xs font-mono rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium"
                   >
-                    <Code className="w-3 h-3 text-purple-400" />
+                    <Code className="w-3 h-3 text-emerald-600" />
                     {skill}
                   </span>
                 ))}

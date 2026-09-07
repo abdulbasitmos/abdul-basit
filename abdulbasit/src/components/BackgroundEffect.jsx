@@ -14,9 +14,9 @@ export default function BackgroundEffect() {
     let height = (canvas.height = window.innerHeight);
 
     const particles = [];
-    const particleCount = Math.min(60, Math.floor((width * height) / 25000));
-    const connectionDistance = 120;
-    const mouse = { x: null, y: null, radius: 180 };
+    const particleCount = Math.min(150, Math.floor((width * height) / 15000));
+    const connectionDistance = 150;
+    const mouse = { x: null, y: null, radius: 250 };
 
     class Particle {
       constructor() {
@@ -169,7 +169,7 @@ export default function BackgroundEffect() {
       {/* Dynamic blurred gradient circles in background */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-purple-900/10 rounded-full blur-[120px] animate-pulse pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-indigo-900/10 rounded-full blur-[150px] animate-pulse pointer-events-none" style={{ animationDuration: '8s' }} />
-      <canvas ref={canvasRef} className="absolute inset-0 block" />
+      <canvas ref={canvasRef} className="absolute inset-0 block opacity-50" />
     </div>
   );
 }

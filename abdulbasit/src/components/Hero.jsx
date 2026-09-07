@@ -5,6 +5,7 @@ import profileImg from './WhatsApp Image 2026-06-22 at 3.12.50 PM.jpeg';
 import ScrollReveal from './ScrollReveal';
 import Magnetic from './Magnetic';
 import FloatingIcons from './FloatingIcons';
+import GlitchText from './GlitchText';
 
 const ROLES = [
   'Full Stack / Frontend Developer',
@@ -13,11 +14,15 @@ const ROLES = [
   'Creative Technical Leader'
 ];
 
-export default function Hero() {
+export default function Hero({ theme = 'dark' }) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [glitchText, setGlitchText] = useState(false);
+  const [mouseGlowPosition, setMouseGlowPosition] = useState({ x: 0, y: 0 });
+  const [parallaxDepth, setParallaxDepth] = useState({ layer1: 0, layer2: 0, layer3: 0 });
   const containerRef = useRef(null);
+  const isLight = theme === 'light';
 
   // Mouse tilt tracking
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -29,6 +34,19 @@ export default function Hero() {
     const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
     const y = (e.clientY - rect.top) / rect.height - 0.5; // -0.5 to 0.5
     setMousePos({ x, y });
+    setMouseGlowPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    
+    // Calculate parallax for multiple depth layers
+    const depth1 = y * -10;
+    const depth2 = y * -20 + x * 5;
+    const depth3 = y * -30 - x * 10;
+    setParallaxDepth({ layer1: depth1, layer2: depth2, layer3: depth3 });
+    
+    // Trigger glitch effect on mouse movement
+    if (Math.random() < 0.01) {
+      setGlitchText(true);
+      setTimeout(() => setGlitchText(false), 100);
+    }
   };
 
   const tiltX = useSpring(0, { stiffness: 80, damping: 20 });
@@ -62,8 +80,8 @@ export default function Hero() {
       y: -15,
       scale: 1.25,
       rotate: [0, -10, 10, 0],
-      color: "#d8b4fe",
-      textShadow: "0 0 15px rgba(168,85,247,0.8), 0 0 30px rgba(168,85,247,0.4)",
+      color: "#10b981",
+      textShadow: "0 0 15px rgba(16,185,129,0.8)",
       transition: {
         type: "spring",
         stiffness: 400,
@@ -89,8 +107,8 @@ export default function Hero() {
       y: -15,
       scale: 1.25,
       rotate: [0, 10, -10, 0],
-      color: "#67e8f9",
-      textShadow: "0 0 15px rgba(34,211,238,0.8), 0 0 30px rgba(34,211,238,0.4)",
+      color: "#14b8a6",
+      textShadow: "0 0 15px rgba(20,184,166,0.8)",
       transition: {
         type: "spring",
         stiffness: 400,
@@ -106,7 +124,7 @@ export default function Hero() {
   
   const laptopY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -100]);
-
+  
   useEffect(() => {
     let timer;
     const currentRole = ROLES[roleIndex];
@@ -145,8 +163,10 @@ export default function Hero() {
       onMouseLeave={() => {
         setIsHoveredHero(false);
         setMousePos({ x: 0, y: 0 });
+        setMouseGlowPosition({ x: 0, y: 0 });
+        setParallaxDepth({ layer1: 0, layer2: 0, layer3: 0 });
       }}
-      className="min-h-screen relative flex items-center justify-center pt-24 px-6 overflow-hidden bg-[#060814]"
+      className="min-h-screen relative flex items-center justify-center pt-24 px-6 overflow-hidden bg-transparent"
     >
       {/* Floating Rotating Developer Icons in background */}
       <FloatingIcons />
@@ -158,27 +178,34 @@ export default function Hero() {
         <motion.div style={{ y: textY }} className="lg:col-span-6 flex flex-col text-left">
           
           <ScrollReveal delay={100}>
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              {/* Tag badge with waving hand */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-yellow-500/20 bg-yellow-500/10 text-yellow-300 text-xs font-semibold tracking-wider animate-pulse">
-                👋 Hello, I'm
+            <div className="flex flex-wrap items-center gap-3 mb-6 font-mono">
+              {/* Tag badge with status dot */}
+              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium tracking-wider ${
+                isLight ? 'border-emerald-600/30 bg-emerald-100 text-emerald-800' : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
+              }`}>
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                // building & shipping
               </div>
               
               {/* Founder Badge */}
-              <a href="#about" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 text-xs font-semibold tracking-wider transition-colors cursor-pointer">
+              <a href="#about" className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium tracking-wider transition-all duration-300 cursor-pointer ${
+                isLight ? 'border-slate-300 bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700' : 'border-white/10 bg-white/5 hover:bg-emerald-500/10 hover:border-emerald-500/30 text-slate-300 hover:text-emerald-400'
+              }`}>
                 🚀 Founder of Basmosh Tech
               </a>
               
               {/* Current Job Badge */}
-              <a href="#experience" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 text-xs font-semibold tracking-wider transition-colors cursor-pointer">
+              <a href="#experience" className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium tracking-wider transition-all duration-300 cursor-pointer ${
+                isLight ? 'border-slate-300 bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700' : 'border-white/10 bg-white/5 hover:bg-emerald-500/10 hover:border-emerald-500/30 text-slate-300 hover:text-emerald-400'
+              }`}>
                 🏢 Lead Dev @ Trinity Pixel Hub
               </a>
             </div>
           </ScrollReveal>
 
-          {/* Heading matching the reference design */}
+          {/* Heading */}
           <ScrollReveal delay={200}>
-            <h1 className="text-5xl sm:text-7xl font-black text-white tracking-tight leading-tight mb-2 select-none">
+            <h1 className={`text-5xl sm:text-7xl font-black tracking-tight leading-tight mb-2 select-none font-outfit ${isLight ? 'text-slate-900' : 'text-white'}`}>
               {"MOSHOOD".split("").map((char, index) => (
                 <motion.span
                   key={index}
@@ -192,19 +219,23 @@ export default function Hero() {
                   {char}
                 </motion.span>
               ))}
-              <span className="block bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+              <span className="block bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(16,185,129,0.35)]">
                 {"ABDUBASIT".split("").map((char, index) => (
-                  <motion.span
+                  <GlitchText
                     key={index}
-                    custom={index}
-                    initial="initial"
-                    animate="animate"
-                    whileHover="hover"
-                    variants={cyanLetterVariants}
+                    trigger={glitchText}
                     className="inline-block cursor-pointer origin-bottom mr-0.5"
                   >
-                    {char}
-                  </motion.span>
+                    <motion.span
+                      custom={index}
+                      initial="initial"
+                      animate="animate"
+                      whileHover="hover"
+                      variants={cyanLetterVariants}
+                    >
+                      {char}
+                    </motion.span>
+                  </GlitchText>
                 ))}
               </span>
             </h1>
@@ -213,14 +244,17 @@ export default function Hero() {
           {/* Typing Role Animation */}
           <ScrollReveal delay={300}>
             <div className="h-10 sm:h-12 flex items-center mb-6">
-              <span className="text-lg sm:text-2xl font-semibold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent border-r-2 border-blue-400 pr-2 font-mono">
+              <GlitchText 
+                trigger={glitchText}
+                className={`text-lg sm:text-2xl font-semibold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent border-r-2 border-emerald-500 pr-2 font-mono`}
+              >
                 {displayedText}|
-              </span>
+              </GlitchText>
             </div>
           </ScrollReveal>
 
           <ScrollReveal delay={400}>
-            <p className="text-slate-400 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
+            <p className={`text-base sm:text-lg max-w-lg mb-8 leading-relaxed font-sans ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
               I build modern, responsive and high-performance web applications that deliver exceptional user experiences.
             </p>
           </ScrollReveal>
@@ -234,7 +268,7 @@ export default function Hero() {
                     const contact = document.getElementById('contact');
                     if (contact) contact.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="group flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold rounded-lg hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 interactive cursor-pointer"
+                  className="group flex items-center gap-2 px-6 py-3.5 bg-emerald-400 text-slate-950 font-bold font-mono text-sm rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] hover:bg-emerald-300 transition-all duration-300 interactive cursor-pointer"
                 >
                   Hire Me
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -247,7 +281,7 @@ export default function Hero() {
                     const projects = document.getElementById('projects');
                     if (projects) projects.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="flex items-center gap-2 px-6 py-3.5 border border-white/10 hover:border-blue-500/35 bg-white/5 text-slate-200 hover:text-white font-bold rounded-lg transition-all duration-300 interactive cursor-pointer"
+                  className="flex items-center gap-2 px-6 py-3.5 border border-white/10 hover:border-emerald-500/40 bg-white/5 hover:bg-emerald-500/10 text-slate-200 hover:text-emerald-400 font-bold font-mono text-sm rounded-xl transition-all duration-300 interactive cursor-pointer"
                 >
                   View Projects
                   <ArrowRight className="w-4 h-4" />
@@ -256,27 +290,71 @@ export default function Hero() {
             </div>
           </ScrollReveal>
 
-          {/* Social Icons row */}
+          {/* Social Icons row with beautiful pill cards */}
           <ScrollReveal delay={600}>
-            <div className="flex items-center gap-5 text-slate-400">
-              <span className="text-xs font-mono tracking-widest uppercase">Follow Me</span>
-              <div className="w-8 h-[1px] bg-white/15" />
-              <div className="flex gap-4">
-                <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-blue-400 transition-colors">
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <div className="flex flex-col gap-4 font-mono pt-2">
+              <span className={`text-xs font-semibold tracking-widest uppercase flex items-center gap-2 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                // CONNECT & FOLLOW
+              </span>
+              
+              <div className="flex flex-wrap items-center gap-4">
+                {/* GitHub Pill */}
+                <motion.a
+                  whileHover={{ y: -4, scale: 1.07 }}
+                  whileTap={{ scale: 0.95 }}
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`flex items-center gap-3 px-6 py-3 rounded-2xl border-2 text-sm font-bold transition-all duration-300 shadow-md ${
+                    isLight 
+                      ? 'bg-white border-emerald-500/40 text-slate-800 hover:bg-emerald-50 hover:border-emerald-600 hover:text-emerald-800 hover:shadow-emerald-200/60 hover:shadow-lg' 
+                      : 'bg-[#080c0e]/80 border-emerald-500/30 text-slate-200 hover:border-emerald-400 hover:text-emerald-400 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]'
+                  }`}
+                >
+                  <svg className="w-6 h-6 fill-current text-slate-800" viewBox="0 0 24 24">
                     <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                   </svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-blue-400 transition-colors">
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <span>GitHub</span>
+                </motion.a>
+
+                {/* LinkedIn Pill */}
+                <motion.a
+                  whileHover={{ y: -4, scale: 1.07 }}
+                  whileTap={{ scale: 0.95 }}
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`flex items-center gap-3 px-6 py-3 rounded-2xl border-2 text-sm font-bold transition-all duration-300 shadow-md ${
+                    isLight 
+                      ? 'bg-white border-blue-400/50 text-slate-800 hover:bg-blue-50 hover:border-blue-500 hover:text-blue-700 hover:shadow-blue-200/60 hover:shadow-lg' 
+                      : 'bg-[#080c0e]/80 border-blue-500/30 text-slate-200 hover:border-blue-400 hover:text-blue-400 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]'
+                  }`}
+                >
+                  <svg className="w-6 h-6 fill-current text-blue-600" viewBox="0 0 24 24">
                     <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                   </svg>
-                </a>
-                <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-blue-400 transition-colors">
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <span>LinkedIn</span>
+                </motion.a>
+
+                {/* Twitter / X Pill */}
+                <motion.a
+                  whileHover={{ y: -4, scale: 1.07 }}
+                  whileTap={{ scale: 0.95 }}
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`flex items-center gap-3 px-6 py-3 rounded-2xl border-2 text-sm font-bold transition-all duration-300 shadow-md ${
+                    isLight 
+                      ? 'bg-white border-sky-400/50 text-slate-800 hover:bg-sky-50 hover:border-sky-500 hover:text-sky-700 hover:shadow-sky-200/60 hover:shadow-lg' 
+                      : 'bg-[#080c0e]/80 border-emerald-500/30 text-slate-200 hover:border-emerald-400 hover:text-emerald-400 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]'
+                  }`}
+                >
+                  <svg className="w-6 h-6 fill-current text-sky-500" viewBox="0 0 24 24">
                     <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
                   </svg>
-                </a>
+                  <span>Twitter</span>
+                </motion.a>
               </div>
             </div>
           </ScrollReveal>

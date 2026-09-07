@@ -48,43 +48,57 @@ export default function LoadingScreen({ onFinish }) {
 
   return (
     <div
-      className={`fixed inset-0 bg-slate-950 flex flex-col items-center justify-center z-50 transition-all duration-700 cubic-bezier(0.85, 0, 0.15, 1) ${
+      className={`fixed inset-0 bg-[#06090b] flex flex-col items-center justify-center z-50 transition-all duration-700 cubic-bezier(0.85, 0, 0.15, 1) ${
         shouldFadeOut ? 'translate-y-[-100%] opacity-0' : 'translate-y-0'
       }`}
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-purple-500/20 rounded-full blur-[80px] animate-pulse" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-emerald-500/20 rounded-full blur-[100px] animate-pulse" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center max-w-xs text-center px-4">
         {/* Logo and Tagline */}
-        <div className="flex flex-col items-center mb-6">
-          <div className="w-20 h-20 rounded-full overflow-hidden border border-purple-500/40 shadow-[0_0_20px_rgba(168,85,247,0.4)] mb-3 bg-slate-900 flex items-center justify-center">
-            <img src={logoImg} alt="Basmosh Tech Logo" className="w-full h-full object-cover" />
+        <div className="flex flex-col items-center mb-8">
+          {/* Triple-layered glow rings + spinning border */}
+          <div className="relative mb-5">
+            {/* Outermost ambient glow */}
+            <div className="absolute inset-0 rounded-full bg-emerald-500/25 blur-2xl scale-125 animate-pulse" />
+            {/* Spinning gradient ring */}
+            <div className="absolute inset-[-4px] rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-600 animate-spin" style={{ animationDuration: '3s' }} />
+            {/* Inner glow ring */}
+            <div className="absolute inset-[-2px] rounded-full bg-[#06090b]" />
+            {/* Logo container */}
+            <div className="relative w-36 h-36 rounded-full overflow-hidden border-2 border-emerald-500/40 shadow-[0_0_40px_rgba(16,185,129,0.6)] bg-[#080c0e] flex items-center justify-center">
+              <img src={logoImg} alt="Abdul Basit Logo" className="w-full h-full object-cover" />
+            </div>
           </div>
-          <span className="text-[10px] font-mono tracking-[0.2em] text-purple-400 uppercase font-semibold">
+          {/* Name */}
+          <span className="text-xl font-mono font-extrabold tracking-wide bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent mb-1">
+            Abdul Basit
+          </span>
+          <span className="text-[10px] font-mono tracking-[0.25em] text-emerald-500/70 uppercase font-semibold">
             Founder of Basmosh
           </span>
         </div>
 
         {/* Glowing visual indicator */}
         <div className="relative w-20 h-20 mb-6 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full border border-purple-500/30 animate-ping" />
-          <div className="absolute inset-2 rounded-full border-2 border-t-purple-400 border-r-transparent border-b-purple-400 border-l-transparent animate-spin" />
-          <span className="text-xl font-mono font-bold text-white drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]">
+          <div className="absolute inset-0 rounded-full border border-emerald-500/30 animate-ping" />
+          <div className="absolute inset-2 rounded-full border-2 border-t-emerald-400 border-r-transparent border-b-emerald-400 border-l-transparent animate-spin" />
+          <span className="text-xl font-mono font-bold text-white drop-shadow-[0_0_8px_rgba(16,185,129,0.5)]">
             {progress}%
           </span>
         </div>
 
         {/* Morphing load status */}
-        <h3 className="text-sm font-mono text-purple-300 min-h-[20px] transition-all duration-300 animate-pulse tracking-widest uppercase">
+        <h3 className="text-sm font-mono text-emerald-400 min-h-[20px] transition-all duration-300 animate-pulse tracking-widest uppercase">
           {LOADING_TEXTS[textIndex]}
         </h3>
 
         {/* Modern thin line progress tracker */}
-        <div className="w-48 h-[2px] bg-slate-800 rounded-full mt-6 overflow-hidden">
+        <div className="w-48 h-[2px] bg-slate-900 rounded-full mt-6 overflow-hidden border border-white/5">
           <div
-            className="h-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-300 ease-out"
+            className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 ease-out shadow-[0_0_10px_rgba(16,185,129,0.8)]"
             style={{ width: `${progress}%` }}
           />
         </div>

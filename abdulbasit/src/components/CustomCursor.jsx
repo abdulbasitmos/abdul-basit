@@ -151,18 +151,18 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* High-performance particle canvas trail */}
+      {/* Sleek particle canvas trail */}
       <canvas
         ref={canvasRef}
-        className="fixed inset-0 w-full h-full pointer-events-none z-50 hidden md:block"
+        className="fixed inset-0 w-full h-full pointer-events-none z-50 hidden md:block opacity-40"
       />
 
-      {/* Outer ring cursor with subtle lag / smooth transition */}
+      {/* Outer ring cursor with subtle smooth transition */}
       <div
         ref={cursorRef}
-        className={`fixed top-0 left-0 w-8 h-8 rounded-full border border-purple-500 pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ease-out hidden md:block ${
-          hovered ? 'scale-150 bg-purple-500/20 border-purple-400' : 'scale-100'
-        } ${clicked ? 'scale-90 border-purple-300 bg-purple-500/30' : ''}`}
+        className={`fixed top-0 left-0 w-7 h-7 rounded-full border border-purple-400/80 pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ease-out hidden md:block ${
+          hovered ? 'scale-125 bg-purple-500/15 border-purple-300 shadow-[0_0_12px_rgba(168,85,247,0.4)]' : 'scale-100'
+        } ${clicked ? 'scale-90 border-purple-300 bg-purple-500/25' : ''}`}
         style={{
           left: `${position.x}px`,
           top: `${position.y}px`,
@@ -170,7 +170,7 @@ export default function CustomCursor() {
       />
       {/* Inner solid dot cursor */}
       <div
-        className={`fixed top-0 left-0 w-2 h-2 bg-purple-400 rounded-full pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 hidden md:block ${
+        className={`fixed top-0 left-0 w-1.5 h-1.5 bg-cyan-400 rounded-full pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 hidden md:block ${
           hovered ? 'scale-0' : 'scale-100'
         }`}
         style={{

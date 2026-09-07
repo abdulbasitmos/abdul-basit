@@ -4,8 +4,7 @@ import { motion, useScroll } from 'framer-motion';
 
 // Components
 import LoadingScreen from './components/LoadingScreen';
-import CustomCursor from './components/CustomCursor';
-import BackgroundEffect from './components/BackgroundEffect';
+import LayeredDeveloperBackground from './components/LayeredDeveloperBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -35,7 +34,6 @@ function App() {
       wheelMultiplier: 1,
       touchMultiplier: 2,
       infinite: false,
-      
     });
 
     function raf(time) {
@@ -55,51 +53,48 @@ function App() {
       {isLoading ? (
         <LoadingScreen onFinish={() => setIsLoading(false)} />
       ) : (
-        <div className="relative min-h-screen bg-slate-950 text-white selection:bg-purple-500/35 selection:text-white">
-          {/* Custom Follower Cursor */}
-          <CustomCursor />
-
+        <div className="relative min-h-screen bg-[#f4f7f6] text-slate-900 selection:bg-emerald-500/25 selection:text-slate-900">
           {/* Scroll Progress Bar */}
           <motion.div
             style={{ scaleX: scrollYProgress }}
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-500 origin-left z-[100] shadow-[0_0_15px_rgba(168,85,247,0.5)]"
+            className="fixed top-0 left-0 right-0 h-1 bg-emerald-500 origin-left z-[100] shadow-[0_0_12px_rgba(16,185,129,0.7)]"
           />
 
-          {/* Interactive Background Canvas */}
-          <BackgroundEffect />
+          {/* Unified Layered Developer Light-Green Background */}
+          <LayeredDeveloperBackground theme="light" />
 
           {/* Navigation Bar */}
-          <Navbar />
+          <Navbar theme="light" />
 
           {/* Core Sections Wrapper */}
           <main className="relative z-10">
             {/* Landing Hero Screen */}
-            <Hero />
+            <Hero theme="light" />
 
             {/* About & Stats Section */}
-            <About />
+            <About theme="light" />
 
             {/* Skills Progress Cards */}
-            <Skills />
+            <Skills theme="light" />
 
             {/* Searchable filterable Projects Show */}
-            <Projects />
+            <Projects theme="light" />
 
-            {/* Career Timeline */}
-            <Experience />
+            {/* Career Timeline (Professional Path) */}
+            <Experience theme="light" />
 
             {/* Services Offered */}
-            <Services />
+            <Services theme="light" />
 
             {/* Recommendations Carousel */}
-            <Testimonials />
+            <Testimonials theme="light" />
 
             {/* Floating Form Contact Box */}
-            <Contact />
+            <Contact theme="light" />
           </main>
 
           {/* Footer details */}
-          <footer className="py-12 border-t border-white/5 bg-slate-950 text-slate-500 text-xs font-mono text-center relative z-10">
+          <footer className="py-12 border-t border-emerald-500/10 bg-white/70 text-slate-600 text-xs font-mono text-center relative z-10">
             <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <span>&copy; {new Date().getFullYear()} Abdulbasit. All Rights Reserved.</span>
               <span className="flex items-center gap-1">
