@@ -94,7 +94,10 @@ export default function About({ theme = 'dark' }) {
           <motion.a
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            href="#"
+            href="/Abdulbasit_Olarewaju_CV.pdf"
+            download="Abdulbasit_Olarewaju_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl border font-mono text-sm font-semibold transition-all group shadow-sm ${
               isLight ? 'border-emerald-600/30 bg-emerald-100 hover:bg-emerald-200 text-emerald-900' : 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.15)]'
             }`}

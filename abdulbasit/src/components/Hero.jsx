@@ -205,38 +205,61 @@ export default function Hero({ theme = 'dark' }) {
 
           {/* Heading */}
           <ScrollReveal delay={200}>
-            <h1 className={`text-5xl sm:text-7xl font-black tracking-tight leading-tight mb-2 select-none font-outfit ${isLight ? 'text-slate-900' : 'text-white'}`}>
-              {"MOSHOOD".split("").map((char, index) => (
-                <motion.span
-                  key={index}
-                  custom={index}
-                  initial="initial"
-                  animate="animate"
-                  whileHover="hover"
-                  variants={purpleLetterVariants}
-                  className="inline-block cursor-pointer origin-bottom mr-0.5"
-                >
-                  {char}
-                </motion.span>
-              ))}
-              <span className="block bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(16,185,129,0.35)]">
-                {"ABDUBASIT".split("").map((char, index) => (
-                  <GlitchText
+            <h1 className={`text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight mb-2 select-none font-outfit ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <span className="block">
+                {"MOSHOOD".split("").map((char, index) => (
+                  <motion.span
                     key={index}
-                    trigger={glitchText}
+                    custom={index}
+                    initial="initial"
+                    animate="animate"
+                    whileHover="hover"
+                    variants={purpleLetterVariants}
                     className="inline-block cursor-pointer origin-bottom mr-0.5"
                   >
-                    <motion.span
-                      custom={index}
-                      initial="initial"
-                      animate="animate"
-                      whileHover="hover"
-                      variants={cyanLetterVariants}
-                    >
-                      {char}
-                    </motion.span>
-                  </GlitchText>
+                    {char}
+                  </motion.span>
                 ))}
+              </span>
+              <span className="block bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(16,185,129,0.35)]">
+                <span className="inline-block whitespace-nowrap mr-3 sm:mr-4">
+                  {"ABDULBASIT".split("").map((char, index) => (
+                    <GlitchText
+                      key={index}
+                      trigger={glitchText}
+                      className="inline-block cursor-pointer origin-bottom mr-0.5"
+                    >
+                      <motion.span
+                        custom={index}
+                        initial="initial"
+                        animate="animate"
+                        whileHover="hover"
+                        variants={cyanLetterVariants}
+                      >
+                        {char}
+                      </motion.span>
+                    </GlitchText>
+                  ))}
+                </span>
+                <span className="inline-block whitespace-nowrap">
+                  {"OLAREWAJU".split("").map((char, index) => (
+                    <GlitchText
+                      key={index}
+                      trigger={glitchText}
+                      className="inline-block cursor-pointer origin-bottom mr-0.5"
+                    >
+                      <motion.span
+                        custom={index + 10}
+                        initial="initial"
+                        animate="animate"
+                        whileHover="hover"
+                        variants={cyanLetterVariants}
+                      >
+                        {char}
+                      </motion.span>
+                    </GlitchText>
+                  ))}
+                </span>
               </span>
             </h1>
           </ScrollReveal>
@@ -303,7 +326,7 @@ export default function Hero({ theme = 'dark' }) {
                 <motion.a
                   whileHover={{ y: -4, scale: 1.07 }}
                   whileTap={{ scale: 0.95 }}
-                  href="https://github.com"
+                  href="https://github.com/abdulbasitmos"
                   target="_blank"
                   rel="noreferrer"
                   className={`flex items-center gap-3 px-6 py-3 rounded-2xl border-2 text-sm font-bold transition-all duration-300 shadow-md ${
@@ -394,7 +417,7 @@ export default function Hero({ theme = 'dark' }) {
                   <div className="flex-1 bg-[#030712] p-4 text-left font-mono text-[9px] sm:text-[11px] leading-relaxed text-blue-300 overflow-hidden relative">
                     <div className="absolute inset-0 bg-blue-500/5 pointer-events-none" />
                     <div className="text-indigo-400">const developer = &#123;</div>
-                    <div className="pl-3">name: <span className="text-cyan-300">'Moshood'</span>,</div>
+                    <div className="pl-3 truncate">name: <span className="text-cyan-300">'Moshood Abdulbasit Olarewaju'</span>,</div>
                     <div className="pl-3">skills: [</div>
                     <div className="pl-6 text-emerald-400">'React', 'Next.js',</div>
                     <div className="pl-6 text-emerald-400">'Tailwind', 'Node'</div>

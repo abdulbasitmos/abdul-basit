@@ -8,7 +8,7 @@ const TESTIMONIALS = [
     role: 'CEO, Laundry Shop',
     avatar: 'https://i.pravatar.cc/150?img=11',
     rating: 5,
-    text: 'Abdubasit is an exceptional developer. He understands requirements quickly and delivers high-quality solutions.',
+    text: 'Abdulbasit is an exceptional developer. He understands requirements quickly and delivers high-quality solutions.',
   },
   {
     name: 'Javeria Khan',
