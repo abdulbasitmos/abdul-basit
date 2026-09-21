@@ -1,3 +1,5 @@
+
+
 import { Layout, Cpu, Smartphone, Palette, Globe, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
