@@ -1,6 +1,5 @@
 
-import { useState, useEffect } from 'react';
-import Lenis from 'lenis';
+import { useState } from 'react';
 import { motion, useScroll } from 'framer-motion';
 
 // Components
@@ -23,33 +22,6 @@ import './App.css';
 function App() {
   const [isLoading, setIsLoading] = useState(true);
   const { scrollYProgress } = useScroll();
-
-  // Initialize Lenis smooth scroll
-  useEffect(() => {
-    if (isLoading) return;
-
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-      infinite: false,
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, [isLoading]);
 
   return (
     <>
@@ -101,7 +73,7 @@ function App() {
             <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <span>&copy; {new Date().getFullYear()} Abdulbasit. All Rights Reserved.</span>
               <span className="flex items-center gap-1">
-                Handcrafted with React, Tailwind CSS & Lenis
+                Handcrafted with React & Tailwind CSS
               </span>
             </div>
           </footer>

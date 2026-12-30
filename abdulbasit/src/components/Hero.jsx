@@ -151,7 +151,7 @@ export default function Hero({ theme = 'dark' }) {
 
   const handleScrollToAbout = () => {
     const el = document.getElementById('about');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: 'auto' });
   };
 
   return (
@@ -222,7 +222,7 @@ export default function Hero({ theme = 'dark' }) {
                 ))}
               </span>
               <span className="block bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(16,185,129,0.35)]">
-                <span className="inline-block whitespace-nowrap mr-3 sm:mr-4">
+                <span className="block sm:inline-block whitespace-nowrap mr-0 sm:mr-3 sm:mr-4">
                   {"ABDULBASIT".split("").map((char, index) => (
                     <GlitchText
                       key={index}
@@ -241,7 +241,7 @@ export default function Hero({ theme = 'dark' }) {
                     </GlitchText>
                   ))}
                 </span>
-                <span className="inline-block whitespace-nowrap">
+                <span className="block sm:inline-block whitespace-nowrap">
                   {"OLAREWAJU".split("").map((char, index) => (
                     <GlitchText
                       key={index}
@@ -289,7 +289,7 @@ export default function Hero({ theme = 'dark' }) {
                 <button
                   onClick={() => {
                     const contact = document.getElementById('contact');
-                    if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+                    if (contact) contact.scrollIntoView({ behavior: 'auto' });
                   }}
                   className="group flex items-center gap-2 px-6 py-3.5 bg-emerald-400 text-slate-950 font-bold font-mono text-sm rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] hover:bg-emerald-300 transition-all duration-300 interactive cursor-pointer"
                 >
@@ -302,7 +302,7 @@ export default function Hero({ theme = 'dark' }) {
                 <button
                   onClick={() => {
                     const projects = document.getElementById('projects');
-                    if (projects) projects.scrollIntoView({ behavior: 'smooth' });
+                    if (projects) projects.scrollIntoView({ behavior: 'auto' });
                   }}
                   className="flex items-center gap-2 px-6 py-3.5 border border-white/10 hover:border-emerald-500/40 bg-white/5 hover:bg-emerald-500/10 text-slate-200 hover:text-emerald-400 font-bold font-mono text-sm rounded-xl transition-all duration-300 interactive cursor-pointer"
                 >
